@@ -122,12 +122,21 @@ final class Plugin {
 		// exists when the block script runs its ServerSideRender preview.
 		wp_enqueue_script( 'wp-server-side-render' );
 
-		$stores = array_map(
-			static fn ( array $store ): array => [
-				'id'    => $store['id'],
-				'label' => $store['label'],
-			],
-			$this->store_registry->all()
+		// array_values(): Store_Registry::all() is keyed by store id, and
+		// array_map() preserves those (string) keys, so with one or more
+		// stores wp_json_encode() emits a JS object, not an array - the
+		// block script's availableStores.map()/.length then throws. Only an
+		// EMPTY result is ambiguous between the two in JSON; this plugin's
+		// own JS always treats "not an array" as empty (`window.bfmpwlStores
+		// || []`), so that case is harmless either way.
+		$stores = array_values(
+			array_map(
+				static fn ( array $store ): array => [
+					'id'    => $store['id'],
+					'label' => $store['label'],
+				],
+				$this->store_registry->all()
+			)
 		);
 
 		wp_add_inline_script(
