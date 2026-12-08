@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bfmpwl/product-widget",
+	"title": "Magento Product",
+	"category": "widgets",
+	"description": "Shows one Magento product by SKU.",
+	"textdomain": "bluefairy-magento-product-widget-lite",
+	"attributes": {
+		"storeId": { "type": "string", "default": "" },
+		"sku": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

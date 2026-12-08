@@ -1,0 +1,44 @@
+{
+    "name": "bluefairy/magento-product-widget-lite",
+    "description": "Shows one Magento product by SKU in a widget or block, with multi-store support.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Blue Fairy Development",
+            "homepage": "https://bluefairydevelopment.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^2.0",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "squizlabs/php_codesniffer": "^3.10",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcsstandards/phpcsutils": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "BlueFairy\\MagentoProductWidgetLite\\": "includes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BlueFairy\\MagentoProductWidgetLite\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "phpcs": "phpcs"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

@@ -1,0 +1,66 @@
+.bfmpwl-product {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	max-width: 320px;
+}
+
+.bfmpwl-product__link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.bfmpwl-product__image {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.bfmpwl-product__name {
+	margin: 0.5em 0 0;
+	font-size: 1em;
+	font-weight: 600;
+}
+
+.bfmpwl-product__link:hover .bfmpwl-product__name {
+	text-decoration: underline;
+}
+
+.bfmpwl-product__price {
+	font-size: 1.1em;
+}
+
+.bfmpwl-product__stock {
+	font-size: 0.85em;
+}
+
+.bfmpwl-product__stock--in {
+	color: #1a7f37;
+}
+
+.bfmpwl-product__stock--out {
+	color: #a4262c;
+}
+
+.bfmpwl-error {
+	color: #a4262c;
+	font-size: 0.85em;
+}
+
+.bfmpwl-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 1.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bfmpwl-grid__item {
+	min-width: 0;
+}
+
+.bfmpwl-grid__item .bfmpwl-product {
+	max-width: none;
+}

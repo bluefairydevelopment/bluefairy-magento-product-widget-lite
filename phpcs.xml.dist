@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="BlueFairy Magento Product Widget Lite">
+	<description>WordPress Coding Standards + strict types for BlueFairy Magento Product Widget.</description>
+
+	<file>bluefairy-magento-product-widget-lite.php</file>
+	<file>uninstall.php</file>
+	<file>includes/</file>
+	<file>blocks/</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="basepath" value="."/>
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress">
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="Generic.PHP.RequireStrictTypes"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="bluefairy-magento-product-widget-lite"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="bfmpwl"/>
+				<element value="BlueFairy\MagentoProductWidgetLite"/>
+				<element value="BFMPWL"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
