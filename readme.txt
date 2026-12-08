@@ -1,4 +1,4 @@
-=== BlueFairy Magento Product Widget ===
+=== BlueFairy Magento Product Widget Lite ===
 Contributors: bluefairydevelopment
 Tags: magento, widget, block, product, ecommerce
 Requires at least: 6.6

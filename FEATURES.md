@@ -1,4 +1,4 @@
-# BlueFairy Magento Product Widget: features
+# BlueFairy Magento Product Widget Lite: features
 
 ## Magento stores
 - Settings → Magento Product Widget. One or more stores, each a label, base URL and Magento integration access token (Admin → System → Integrations, read access to Catalog).
