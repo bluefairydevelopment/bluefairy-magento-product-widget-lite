@@ -171,7 +171,7 @@ class Magento_Client {
 		}
 
 		$response = $this->request( $store, '/rest/V1/configurable-products/' . rawurlencode( $sku ) . '/children' );
-		if ( is_wp_error( $response ) || ! is_array( $response ) ) {
+		if ( is_wp_error( $response ) ) {
 			return null;
 		}
 
