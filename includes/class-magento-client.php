@@ -130,10 +130,21 @@ class Magento_Client {
 
 		$media_base = preg_replace( '#/rest/.*#', '', $store['base_url'] ) ?? $store['base_url'];
 
+		$price = (float) ( $raw['price'] ?? 0 );
+		// A configurable product's own `price` attribute is 0 unless an admin
+		// set it by hand — Magento's storefront shows the cheapest enabled
+		// child's price instead, so that is what a buyer actually sees.
+		if ( 'configurable' === ( $raw['type_id'] ?? '' ) ) {
+			$child_price = $this->get_configurable_child_price( (string) ( $raw['sku'] ?? '' ), $store );
+			if ( null !== $child_price ) {
+				$price = $child_price;
+			}
+		}
+
 		return [
 			'sku'         => (string) ( $raw['sku'] ?? '' ),
 			'name'        => (string) ( $raw['name'] ?? '' ),
-			'price'       => (float) ( $raw['price'] ?? 0 ),
+			'price'       => $price,
 			// `status` is Magento's enabled/disabled flag, not stock — it is
 			// almost always 1, so using it as a stock fallback would report
 			// "in stock" for out-of-stock products whenever stock_item data
@@ -142,5 +153,42 @@ class Magento_Client {
 			'image_url'   => '' !== $image_path ? $media_base . '/media/catalog/product' . $image_path : '',
 			'product_url' => '' !== (string) ( $raw['sku'] ?? '' ) ? $media_base . '/catalog/product/view/sku/' . rawurlencode( (string) $raw['sku'] ) : '',
 		];
+	}
+
+	/**
+	 * The lowest price among a configurable product's enabled children —
+	 * the same figure Magento's own storefront uses as that product's
+	 * displayed price. Returns null (never 0) on any lookup failure or
+	 * empty child list, so callers fall back to the parent's own price
+	 * rather than silently showing $0.00.
+	 *
+	 * @param string                                                                               $sku   The configurable product's SKU.
+	 * @param array{id: string, label: string, base_url: string, token: string, ssl_verify: bool} $store The store to query.
+	 */
+	private function get_configurable_child_price( string $sku, array $store ): ?float {
+		if ( '' === $sku ) {
+			return null;
+		}
+
+		$response = $this->request( $store, '/rest/V1/configurable-products/' . rawurlencode( $sku ) . '/children' );
+		if ( is_wp_error( $response ) || ! is_array( $response ) ) {
+			return null;
+		}
+
+		$prices = [];
+		foreach ( $response as $child ) {
+			if ( ! is_array( $child ) || 1 !== (int) ( $child['status'] ?? 0 ) ) {
+				continue;
+			}
+			if ( false === ( $child['extension_attributes']['stock_item']['is_in_stock'] ?? true ) ) {
+				continue;
+			}
+			$child_price = (float) ( $child['price'] ?? 0 );
+			if ( $child_price > 0.0 ) {
+				$prices[] = $child_price;
+			}
+		}
+
+		return [] !== $prices ? min( $prices ) : null;
 	}
 }
