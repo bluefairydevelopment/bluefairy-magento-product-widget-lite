@@ -3,7 +3,7 @@
  * Plugin Name:          BlueFairy Magento Product Widget Lite
  * Plugin URI:           https://wordpress.bluefairydevelopment.com/product/bluefairy-magento-product-widget-lite/
  * Description:          Shows a single Magento product, by SKU, in a classic widget or block. Supports more than one Magento store.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.6
  * Requires PHP:         8.1
  * Author:               Blue Fairy Development

@@ -4,7 +4,7 @@ Tags: magento, widget, block, product, ecommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,5 +33,13 @@ Need a product grid by category or keyword instead of a single SKU? See **BlueFa
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: a configurable product now shows its cheapest enabled child's price instead of $0.00.
+
 = 1.0.0 =
 * Initial release: single-SKU product display, multi-store support, classic widget and block.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Fixes a $0.00 price display for configurable Magento products. No action needed.
